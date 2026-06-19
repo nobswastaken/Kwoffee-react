@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kwoffee</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://i.pravatar.cc" />
+    <link rel="stylesheet" href="./src/styles.css?v=14" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      const drinksPageOne = [
+        ["Silky Mocha", "$3.50", "Enjoy the rich chocolatey creaminess of this creation.", "./assets/menu/silky-mocha.png"],
+        ["American Delight", "$3.50", "Enjoy the cold refreshing goodness of this iced americano.", "./assets/menu/american-delight.jpg"],
+        ["Nature's Gift", "$3.50", "Bask in the earthiness in our fresh ceremonial grade matcha and high-quality milk.", "./assets/menu/natures-gift.jpg"],
+        ["Cloud 9", "$6.40", "Fall in love with the cotton candy.", "./assets/menu/cloud-9.jpg"],
+        ["Creamy affogato", "$4.00", "Ice cream, reimagined.", "./assets/menu/creamy-affogato.webp"],
+        ["Inner Peace", "$10.50", "Lavender never tasted better.", "./assets/menu/inner-peace.png"],
+        ["Caramel Cold Foam", "$8.00", "All the caramel and ice in one cup.", "./assets/menu/caramel-cold-foam.webp"],
+        ["Strawberry Frappe", "$3.50", "Nothing better than a refreshing strawberry drink.", "./assets/menu/strawberry-frappe.jpg"],
+        ["Blue Waves", "$12.50", "Two colors colliding in one glass.", "./assets/menu/blue-waves.jpg"],
+      ];
+
+      const snacksPageOne = [
+        ["Egg and bacon sando", "$2.50", "It's egg, bacon and cheese.", "./assets/menu/egg-bacon-sando.webp"],
+        ["Avocado Toast", "$3.50", "You can choose the eggs to be cooked.", "./assets/menu/avocado-toast.jpg"],
+        ["Donuts!", "$2.00", "Dunk your donuts! We don't judge.", "./assets/menu/donuts.jpg"],
+        ["Bagels", "$3.50", "Freshly made everyday.", "./assets/menu/bagels.jpg"],
+        ["Croissants", "$3.50", "The best in town!", "./assets/menu/croissants.webp"],
+        ["Cheesecake", "$3.50", "It's cake!", "./assets/menu/cheesecake.webp"],
+      ];
+
+      const drinksPageTwo = [
+        ["Bubblesss", "$3.50", "Relax, it's actually boba", "./assets/menu/bubblesss.jpg"],
+        ["Cinnamon coffee", "$3.50", "Indulge yourself in our cinnamon toasted, iced Mexican coffee.", "./assets/menu/cinnamon-coffee.webp"],
+        ["Blueberry Iced Latte", "$3.50", "Yes, you read that right.", "./assets/menu/blueberry-iced-latte.webp"],
+        ["Coconut iced coffee", "$3.50", "Sound weird? Don't judge until you try it.", "./assets/menu/coconut-iced-coffee.png"],
+        ["Iced Milo", "$3.50", "The best one to ever exist.", "./assets/menu/iced-milo.webp"],
+        ["Cara Mia", "$3.50", "It's really caramel cold foam.", "./assets/menu/cara-mia.avif"],
+      ];
+
+      const snacksPageTwo = [
+        ["Cinnymonym rolls", "$3.50", "You can never go wrong with these goods.", "./assets/menu/cinnamon-rolls.jpg"],
+        ["Pound cake", "$3.50", "It's cheaper than a pound, I think.", "./assets/menu/pound-cake.webp"],
+        ["Macarons!", "$3.50", "No comment. Try them!", "./assets/menu/macarons.avif"],
+        ["Tiramisu", "$3.50", "Enjoy the rich goodness of this creation.", "./assets/menu/tiramisu.jpg"],
+        ["Cookies", "$3.50", "You can't go wrong with cookies.", "./assets/menu/cookies.webp"],
+        ["Pain au chocolat", "$3.50", "Flaky and buttery with rich chocolate.", "./assets/menu/pain-au-chocolat.jpg"],
+      ];
+
+      const trends = [
+        {
+          name: "Ube flavoured something coffee",
+          price: "$10",
+          theme: "ube",
+          drink: "./assets/new/hero-ube.png",
+          detail: "./assets/trending 3.jpg",
+          deco: [
+            ["./assets/new/deco-ube.png", "deco-left big"],
+            ["./assets/new/deco-ube.png", "deco-mid small"],
+            ["./assets/new/deco-ube.png", "deco-top small"],
+            ["./assets/new/deco-ube.png", "deco-right"],
+          ],
+          ingredients: ["Fresh ube powder", "A hint of vanilla", "Creamy coconut milk", "Locally brewed coffee", "Finished with heavy cream", "Served over ice"],
+        },
+        {
+          name: "Strawberry Matcha Drink",
+          price: "$12",
+          theme: "strawberry",
+          drink: "./assets/new/hero-strawberry.png",
+          detail: "./assets/staw.webp",
+          deco: [
+            ["./assets/new/deco-strawberry.png", "deco-left big"],
+            ["./assets/new/deco-strawberry.png", "deco-mid small"],
+            ["./assets/new/deco-strawberry.png", "deco-top small"],
+            ["./assets/new/deco-strawberry.png", "deco-right"],
+          ],
+          ingredients: ["Fresh matcha powder", "Fresh strawberries", "Creamy milk", "Brown sugar", "Finished with heavy cream", "Served over ice"],
+        },
+        {
+          name: "Caramel Frappuccino",
+          price: "$12",
+          theme: "caramel",
+          drink: "./assets/new/hero-caramel.png",
+          detail: "./assets/car frappe.webp",
+          deco: [
+            ["./assets/new/deco-caramel.png", "deco-splash-left"],
+            ["./assets/new/deco-caramel.png", "deco-splash-right flip"],
+          ],
+          ingredients: ["Locally brewed coffee", "In-house caramel", "Creamy milk", "Finished with whipped cream", "Served over ice"],
+        },
+        {
+          name: "Dubai Chocolate Drink",
+          price: "$12",
+          theme: "dubai",
+          drink: "./assets/new/hero-dubai-full.png",
+          detail: "./assets/trending 1.avif",
+          deco: [
+            ["./assets/new/deco-dubai.png", "deco-left big"],
+            ["./assets/new/deco-dubai.png", "deco-mid small"],
+            ["./assets/new/deco-dubai.png", "deco-top small"],
+            ["./assets/new/deco-dubai.png", "deco-right cake-right"],
+          ],
+          ingredients: ["Locally brewed coffee", "In-house chocolate sauce", "Fresh pistachio cream", "Creamy milk", "Served over ice"],
+        },
+        {
+          name: "Chocolate cream iced latte",
+          price: "$12",
+          theme: "chocolate",
+          drink: "./assets/new/hero-chocolate.png",
+          detail: "./assets/what-is-cold-foam_4.webp",
+          deco: [
+            ["./assets/new/deco-chocolate.png", "deco-splash-left"],
+            ["./assets/new/deco-chocolate.png", "deco-splash-right flip"],
+          ],
+          ingredients: ["Locally brewed coffee", "In-house chocolate sauce", "A bit of vanilla", "Finished with heavy cream", "Served over ice"],
+        },
+      ];
+
+      const initialHash = location.hash.replace("#", "");
+      const state = {
+        page: ["home", "menu", "trending"].includes(initialHash) ? initialHash : "home",
+        menuPage: 1,
+        trend: 0,
+        direction: "next",
+        spin: 0
+      };
+      const app = document.getElementById("app");
+
+      function logo() {
+        return `<div class="logo-wrap"><div class="spiral"></div><span>kwoffee</span></div>`;
+      }
+
+      function header(active) {
+        const nav = ["Home", "Menu", "Trending", "Reviews"].map((item) => {
+          const page = item.toLowerCase();
+          return `<button class="${active === page ? "active" : ""}" data-page="${page}">${item}</button>`;
+        }).join("");
+        return `<header class="topbar">${logo()}<nav>${nav}</nav><button class="contact" data-page="reviews">Contact Us</button></header>`;
+      }
+
+      function footer() {
+        return `<footer class="footer">
+          <div>${logo()}</div>
+          <div><h3>Page</h3><button data-page="home">Home</button><button data-page="menu">Menu</button><button data-page="trending">Trending</button><button data-page="menu">Products</button></div>
+          <div><h3>Follow Us</h3><p>Instagram</p><p>Pinterest</p><p>LinkedIn</p></div>
+          <div><h3>Contact</h3><p>124, Market street, SoMa, San Francisco, CA 94103</p><p>hello@kwoffee.com</p><p>+1 (415) 555-0198</p></div>
+        </footer>`;
+      }
+
+      function card(item) {
+        return `<article class="menu-card">
+          <img src="${item[3]}" alt="${item[0]}">
+          <div class="menu-card-copy"><div><h3>${item[0]}</h3><p>${item[2]}</p></div><strong>${item[1]}</strong></div>
+        </article>`;
+      }
+
+      function ratingCards() {
+        return `<section class="rating-cards" id="reviews">
+          <article><div class="stars">★★★★★</div><p>“The drinks in this place are just so amazing. Would 100% recommend to the next person”</p><div class="mini-person"><img src="https://i.pravatar.cc/80?u=Nobara" alt=""><span><b>Nobara</b><small>Coffee lover</small></span></div></article>
+          <article><div class="stars">★★★★★</div><p>“I have been getting my morning drinks with snacks from Kwoffee ever since I moved here. Lovely stuff.”</p><div class="mini-person"><img src="https://i.pravatar.cc/80?u=Jake" alt=""><span><b>Jake</b><small>Loyal customer</small></span></div></article>
+        </section>`;
+      }
+
+      function menuPage() {
+        const pageTwo = state.menuPage === 2;
+        const drinks = pageTwo ? drinksPageTwo : drinksPageOne;
+        const snacks = pageTwo ? snacksPageTwo : snacksPageOne;
+        return `${header("menu")}<main class="menu-main">
+          <section class="menu-head"><h1>Good coffee. No shortcuts</h1>
+            <div class= "search-bar"> 
+              <input type= "search" id="menu-search" name="q" placeholder = "What are you looking for?">
+             <button type="button" class="search-btn" aria-label="Search menu">
+                <img src="./assets/searh icon.png" alt="">
+            </button>
+            </div>
+          </section>
+          <section class="shelf"><h2>Drinks Bar</h2><div class="menu-grid">${drinks.map(card).join("")}</div></section>
+          <section class="shelf snack"><h2>Quick snack shelf</h2><div class="menu-grid">${snacks.map(card).join("")}</div></section>
+          <div class="pager">
+            <button ${pageTwo ? "" : "disabled"} data-menu-page="1">‹</button>
+            <button class="${!pageTwo ? "active" : ""}" data-menu-page="1">1</button>
+            <button class="${pageTwo ? "active" : ""}" data-menu-page="2">2</button>
+            <button ${pageTwo ? "disabled" : ""} data-menu-page="2">›</button>
+          </div>
+          ${ratingCards()}
+        </main>${footer()}`;
+      }
+
+      function reviewRows() {
+        return `<section class="trend-reviews" id="reviews">
+          <h2>What people are saying</h2>
+          ${[
+            ["Princess", "Coffee lover", "I tried this latte because the color was really pretty, and I’m literally obsessed!"],
+            ["Jonathan", "Local enthusiast", "These drinks are dangerously good. Might regret my financial decisions later."],
+            ["Judy", "Lifestyle blogger", "Came for the color, stayed for the taste."],
+          ].map(([name, role, text]) => `<article><img src="https://i.pravatar.cc/80?u=${name}" alt=""><p>${text}<br><b>${name}</b> <span>| ${role}</span></p></article>`).join("")}
+        </section>`;
+      }
+
+      function decorations(drink) {
+        return drink.deco.map(([src, cls], index) => `<img class="real-deco ${cls}" src="${src}" alt="" aria-hidden="true" style="--d:${index}">`).join("");
+      }
+
+      function trendingPage() {
+        const drink = trends[state.trend];
+        return `${header("trending")}<main class="trend-main ${drink.theme}">
+          <section class="trend-stage spin-${state.direction}" style="--i:${state.trend}" data-spin="${state.spin}">
+            ${decorations(drink)}
+            <span class="dot d1"></span><span class="dot d2"></span><span class="shadow sh1"></span><span class="shadow sh2"></span>
+            <div class="drink-orbit"><img class="trend-drink" src="${drink.drink}" alt="${drink.name}"></div>
+            <h1>${drink.name}</h1><p class="trend-price">Price: ${drink.price}</p>
+          </section>
+          <button class="side-arrow left" data-trend-prev aria-label="Previous trending drink"></button><button class="side-arrow right" data-trend-next aria-label="Next trending drink"></button>
+          <section class="crafted">
+            <div><h2>Crafted With</h2><ul>${drink.ingredients.map((item) => `<li>${item}</li>`).join("")}</ul></div>
+            <img src="${drink.detail}" alt="${drink.name}">
+          </section>
+          ${reviewRows()}
+        </main>${footer()}`;
+      }
+
+      function homePage() {
+        return `${header("home")}<main class="home-main">
+          <section class="home-hero"><div><p class="kicker">Enjoy your</p><h1>Morning Coffee.</h1><p>Fresh drinks, soft snacks, and slow mornings from your favorite neighborhood kwoffee bar.</p><button data-page="menu">Order now</button></div><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=85" alt="Morning coffee"></section>
+          <section class="home-feature"><h2>The favourite</h2><p>Small-batch coffee, sweet cream, and snacks made for the tiny breaks that keep a day going.</p><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85" alt="Roasted coffee beans"></section>
+          ${ratingCards()}
+        </main>${footer()}`;
+      }
+
+      function render() {
+        app.innerHTML = state.page === "menu" ? menuPage() : state.page === "trending" ? trendingPage() : homePage();
+        document.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => {
+          state.page = button.dataset.page === "reviews" ? state.page : button.dataset.page;
+          if (button.dataset.page !== "reviews") location.hash = state.page;
+          render();
+          if (button.dataset.page === "reviews") document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth" });
+        }));
+        document.querySelectorAll("[data-menu-page]").forEach((button) => button.addEventListener("click", () => {
+          state.menuPage = Number(button.dataset.menuPage);
+          render();
+          scrollTo({ top: 0, behavior: "smooth" });
+        }));
+        document.querySelector("[data-trend-next]")?.addEventListener("click", () => {
+          state.trend = (state.trend + 1) % trends.length;
+          state.direction = "next";
+          state.spin += 1;
+          render();
+        });
+        document.querySelector("[data-trend-prev]")?.addEventListener("click", () => {
+          state.trend = (state.trend + trends.length - 1) % trends.length;
+          state.direction = "prev";
+          state.spin += 1;
+          render();
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
